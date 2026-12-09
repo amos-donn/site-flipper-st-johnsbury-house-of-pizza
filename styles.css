@@ -159,7 +159,7 @@ h1 {
 }
 
 .status {
-  margin: 0 0 6px;
+  margin: 0 0 16px;
   font-size: 15px;
   color: var(--muted);
 }
@@ -167,19 +167,19 @@ h1 {
 .status.shut { color: #6b4a22; }
 
 .rating {
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   font-size: 14px;
   line-height: 1.45;
   color: var(--ink);
   max-width: 32em;
 }
-.rating span { font-size: 13px; color: var(--muted); }
+.rating span { font-size: 13px; color: var(--muted); white-space: nowrap; }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 0 24px;
+  margin: 0 0 20px;
 }
 
 .btn {
@@ -298,6 +298,19 @@ h3 {
   color: var(--accent-dark);
 }
 h3:first-of-type { margin-top: 30px; }
+
+/* Part headings inside the menu */
+
+#menu > h3 {
+  margin: 46px 0 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+#menu > h3:first-of-type { margin-top: 34px; }
 
 .kicker {
   margin: 0 0 8px;
@@ -712,6 +725,8 @@ h3:first-of-type { margin-top: 30px; }
   .section { padding-top: 87px; padding-bottom: 68px; }
   h2 { font-size: 26px; }
   #menu > h2 { font-size: 46px; }
+  #menu > h3 { margin: 54px 0 16px; padding-top: 18px; font-size: 19px; }
+  #menu > h3:first-of-type { margin-top: 38px; }
 
   .visit-grid {
     display: grid;
