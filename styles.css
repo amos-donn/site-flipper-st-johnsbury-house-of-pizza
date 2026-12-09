@@ -216,6 +216,23 @@ h3 { scroll-margin-top: 14px; }
   outline-offset: -2px;
 }
 
+/* Back to the section list at the end of the menu */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--accent-dark);
+}
+.back-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#menu-sections { scroll-margin-top: 14px; }
+
 .sub {
   margin: 24px 0 12px;
   font-family: var(--serif);
