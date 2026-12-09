@@ -80,3 +80,49 @@
 
   el.textContent = text;
 })();
+
+// Mark the bar link for the section you are in. Without scripts the links are
+// plain anchors and none of them is marked.
+(function () {
+  var nav = document.querySelector(".topnav");
+  if (!nav) return;
+
+  var bar = document.querySelector(".topbar");
+  var links = nav.querySelectorAll("a[href^='#']");
+  var items = [];
+  var i;
+
+  for (i = 0; i < links.length; i++) {
+    var el = document.getElementById(links[i].getAttribute("href").slice(1));
+    if (el) items.push({ link: links[i], el: el });
+  }
+  if (!items.length) return;
+
+  var current;
+
+  function mark() {
+    var line = (bar ? bar.offsetHeight : 0) + 32;
+    var found;
+    for (var n = 0; n < items.length; n++) {
+      if (items[n].el.getBoundingClientRect().top <= line) found = items[n];
+    }
+    if (found === current) return;
+    if (current) current.link.removeAttribute("aria-current");
+    if (found) found.link.setAttribute("aria-current", "true");
+    current = found;
+  }
+
+  var queued = false;
+  function later() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      mark();
+    });
+  }
+
+  mark();
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+})();
