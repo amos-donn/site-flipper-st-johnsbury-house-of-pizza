@@ -446,11 +446,53 @@ h3 { scroll-margin-top: 14px; }
 }
 .mobile-bar .btn { flex: 1; padding-left: 12px; padding-right: 12px; }
 
-@media (max-width: 419px) {
-  .price-table { font-size: 15px; }
-  .price-table thead th { font-size: 10px; letter-spacing: 0.03em; padding-left: 4px; }
-  .price-table th, .price-table td { padding-left: 4px; }
-  .price-table thead th:first-child { font-size: 10px; }
+/* Pizza prices as one block per pizza on narrow screens */
+
+@media (max-width: 559.98px) {
+  .price-table { display: block; }
+  .price-table thead { display: none; }
+  .price-table tbody { display: block; }
+
+  .price-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .price-table th,
+  .price-table td {
+    padding: 0;
+    border-bottom: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .price-table tbody th {
+    grid-column: 1 / -1;
+    margin: 0 0 6px;
+    font-weight: 400;
+  }
+
+  .price-table td {
+    display: flex;
+    gap: 7px;
+    padding: 2px 0;
+    font-size: 15px;
+  }
+
+  .price-table td::before {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .price-table td:nth-of-type(1)::before { content: "Small"; }
+  .price-table td:nth-of-type(2)::before { content: "Medium"; }
+  .price-table td:nth-of-type(3)::before { content: "Large"; }
+  .price-table td:nth-of-type(4)::before { content: "Calzone"; }
+
+  .price-table td:empty { display: none; }
 }
 
 @media (min-width: 720px) {
