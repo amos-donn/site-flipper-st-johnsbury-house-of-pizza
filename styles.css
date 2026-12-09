@@ -252,7 +252,7 @@ h1 {
 
 .section {
   border-top: 1px solid var(--rule);
-  padding-top: 42px;
+  padding-top: 67px;
   padding-bottom: 46px;
 }
 
@@ -673,7 +673,7 @@ h3:first-of-type { margin-top: 30px; }
   .hero { padding-top: 54px; padding-bottom: 62px; }
   h1 { font-size: 54px; }
 
-  .section { padding-top: 62px; padding-bottom: 68px; }
+  .section { padding-top: 87px; padding-bottom: 68px; }
   h2 { font-size: 34px; }
 
   .visit-grid {
