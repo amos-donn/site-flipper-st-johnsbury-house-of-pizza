@@ -12,7 +12,18 @@
   var el = document.getElementById("status");
   if (!el) return;
 
-  var now, today, minutes;
+  // The markup already holds the plain hours. Keep them as the fallback.
+  var fallback = el.textContent;
+
+  function label(h) {
+    var suffix = h >= 12 ? "pm" : "am";
+    var hour = h % 12;
+    if (hour === 0) hour = 12;
+    return hour + suffix;
+  }
+
+  // Read the day and the time in the shop's own zone, never the visitor's.
+  var today, minutes;
   try {
     var parts = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/New_York",
@@ -29,19 +40,16 @@
     today = map[get("weekday")];
     minutes = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
   } catch (e) {
-    today = new Date().getDay();
-    minutes = new Date().getHours() * 60 + new Date().getMinutes();
+    today = undefined;
+  }
+
+  if (typeof today !== "number" || isNaN(minutes)) {
+    el.textContent = fallback;
+    return;
   }
 
   var row = document.querySelector('.hours tr[data-day="' + today + '"]');
   if (row) row.setAttribute("data-today", "");
-
-  function label(h) {
-    var suffix = h >= 12 ? "pm" : "am";
-    var hour = h % 12;
-    if (hour === 0) hour = 12;
-    return hour + suffix;
-  }
 
   var span = hours[today];
   var text;
