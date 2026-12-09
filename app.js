@@ -94,7 +94,10 @@
 
   for (i = 0; i < links.length; i++) {
     var el = document.getElementById(links[i].getAttribute("href").slice(1));
-    if (el) items.push({ link: links[i], el: el });
+    if (!el) continue;
+    // Mark by the section you are inside, not by the block the link points at.
+    var scope = el.closest ? el.closest("section") : null;
+    items.push({ link: links[i], el: scope || el });
   }
   if (!items.length) return;
 

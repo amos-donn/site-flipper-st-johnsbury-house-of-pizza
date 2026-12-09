@@ -125,16 +125,21 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 9px;
+  flex: 1 1 auto;
   min-width: 0;
   color: var(--ink);
   text-decoration: none;
 }
 
-.brand-name {
+.brand-name,
+.brand-short {
   font-family: var(--serif);
   font-size: 14px;
   line-height: 1.15;
+  white-space: nowrap;
 }
+
+.brand-short { display: none; }
 
 .topbar-call {
   margin: 0;
@@ -729,6 +734,13 @@ h3:first-of-type { margin-top: 30px; }
   }
 
   .price-table td:empty { display: none; }
+}
+
+/* Below the width where the full name fits beside the number, the bar shows
+   the short name. The h1 keeps the full name. */
+@media (max-width: 359.98px) {
+  .brand-name { display: none; }
+  .brand-short { display: inline; }
 }
 
 @media (min-width: 560px) {
