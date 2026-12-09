@@ -15,6 +15,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 108px;
   scroll-padding-bottom: 96px;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -110,15 +111,24 @@ button:focus-visible {
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
+  transition: color 120ms linear, border-bottom-color 120ms linear;
 }
-.topnav a:hover { color: var(--ink); }
 .topnav a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-dark);
   outline-offset: -2px;
 }
 .topnav a[aria-current] {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+/* The hover cue exists only where a pointer can rest on the link, so no tap
+   leaves it behind. The current section keeps its red mark. */
+@media (hover: hover) {
+  .topnav a:hover:not([aria-current]) {
+    color: var(--ink);
+    border-bottom-color: var(--rule);
+  }
 }
 
 .brand {
@@ -785,6 +795,7 @@ h3:first-of-type { margin-top: 30px; }
     min-height: 0;
     padding: 4px 0;
   }
+  .topnav a:focus-visible { outline-offset: 3px; }
   .topbar-call { order: 2; }
   .topbar-call .label { display: block; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
   .phone { min-height: 0; font-size: 23px; }
@@ -860,5 +871,6 @@ h3:first-of-type { margin-top: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }
