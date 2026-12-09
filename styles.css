@@ -84,18 +84,10 @@ a { color: var(--accent-dark); }
   text-decoration: none;
 }
 
-.brand img {
-  display: block;
-  width: 32px;
-  height: auto;
-  mix-blend-mode: multiply;
-}
-
 .brand-name {
   font-family: var(--serif);
   font-size: 14px;
   line-height: 1.15;
-  max-width: 11em;
 }
 
 .topbar-call {
@@ -665,8 +657,7 @@ h3:first-of-type { margin-top: 30px; }
   body { padding-bottom: 0; }
 
   .topbar-inner { padding-top: 12px; padding-bottom: 12px; }
-  .brand img { width: 42px; }
-  .brand-name { font-size: 17px; max-width: none; }
+  .brand-name { font-size: 17px; }
   .topbar-call .label { display: block; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
   .phone { min-height: 0; font-size: 23px; }
 
