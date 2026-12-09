@@ -699,12 +699,12 @@ h3:first-of-type { margin-top: 30px; }
   }
   .foot-name { font-size: 22px; }
 
-  .menu-index { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .menu-index { grid-template-columns: repeat(9, minmax(0, 1fr)); }
   .menu-index a:nth-child(n) {
-    padding-left: 12px;
+    padding-left: 10px;
     border-left: 1px solid var(--rule);
   }
-  .menu-index a:nth-child(8n + 1) {
+  .menu-index a:nth-child(9n + 1) {
     padding-left: 0;
     border-left: 0;
   }
