@@ -92,23 +92,40 @@
   var items = [];
   var i;
 
+  // Each link is judged by the whole section it points into, so "Hours" is
+  // marked for the whole of Find us, where the hours block lives.
   for (i = 0; i < links.length; i++) {
     var el = document.getElementById(links[i].getAttribute("href").slice(1));
-    if (!el) continue;
-    // Mark by the section you are inside, not by the block the link points at.
-    var scope = el.closest ? el.closest("section") : null;
-    items.push({ link: links[i], el: scope || el });
+    var section = el && el.closest ? el.closest("section") : null;
+    if (section) items.push({ link: links[i], section: section });
   }
   if (!items.length) return;
 
-  var current;
+  // Sort by document order, so the last section above the line is the one on
+  // screen whatever order the links sit in.
+  items.sort(function (a, b) {
+    return a.section.compareDocumentPosition(b.section) & 4 ? -1 : 1;
+  });
+
+  var current = null;
+
+  function onScreen() {
+    var line = (bar ? bar.getBoundingClientRect().height : 0) + 32;
+    var doc = document.documentElement;
+    var atEnd =
+      window.innerHeight + (window.pageYOffset || doc.scrollTop) >=
+      Math.max(doc.scrollHeight, document.body.scrollHeight) - 2;
+    var found = null;
+    for (var n = 0; n < items.length; n++) {
+      if (items[n].section.getBoundingClientRect().top <= line) found = items[n];
+    }
+    // At the bottom of the page the last section is the one being read.
+    if (atEnd) found = items[items.length - 1];
+    return found;
+  }
 
   function mark() {
-    var line = (bar ? bar.offsetHeight : 0) + 32;
-    var found;
-    for (var n = 0; n < items.length; n++) {
-      if (items[n].el.getBoundingClientRect().top <= line) found = items[n];
-    }
+    var found = onScreen();
     if (found === current) return;
     if (current) current.link.removeAttribute("aria-current");
     if (found) found.link.setAttribute("aria-current", "true");
@@ -128,4 +145,6 @@
   mark();
   window.addEventListener("scroll", later, { passive: true });
   window.addEventListener("resize", later);
+  window.addEventListener("load", later);
+  window.addEventListener("pageshow", later);
 })();
