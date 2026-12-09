@@ -122,7 +122,7 @@ a { color: var(--accent-dark); }
 
 /* First screen */
 
-.hero { padding: 30px 0 42px; }
+.hero { padding-top: 30px; padding-bottom: 42px; }
 
 h1 {
   margin: 0 0 12px;
@@ -667,7 +667,7 @@ h3:first-of-type { margin-top: 30px; }
   .topbar-call .label { display: block; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
   .phone { min-height: 0; font-size: 23px; }
 
-  .hero { padding: 54px 0 62px; }
+  .hero { padding-top: 54px; padding-bottom: 62px; }
   h1 { font-size: 54px; }
 
   .section { padding-top: 62px; padding-bottom: 68px; }
