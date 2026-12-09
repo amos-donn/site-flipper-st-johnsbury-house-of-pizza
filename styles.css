@@ -338,6 +338,7 @@ h3:first-of-type { margin-top: 30px; }
   color: var(--ink);
   text-decoration: none;
 }
+.menu-index a:last-child { grid-column: 1 / -1; }
 .menu-index a:hover { color: var(--accent); }
 .menu-index a:focus-visible {
   outline: 2px solid var(--accent);
@@ -693,7 +694,7 @@ h3:first-of-type { margin-top: 30px; }
 
 @media (min-width: 560px) {
   .menu-index {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 0;
     border-top: 1px solid var(--rule);
   }
@@ -702,7 +703,8 @@ h3:first-of-type { margin-top: 30px; }
     border-top: 0;
     border-left: 1px solid var(--rule);
   }
-  .menu-index a:nth-child(4n + 1) {
+  .menu-index a:last-child { grid-column: auto; }
+  .menu-index a:nth-child(3n + 1) {
     padding-left: 0;
     border-left: 0;
   }
