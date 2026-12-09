@@ -1,0 +1,28 @@
+# LOOP: site flipping, Caledonia County, Vermont
+
+Owner's brief: pick a real small business near St. Johnsbury whose web presence is weak, write a detailed dossier from its site and social media, then build and deploy a much better site as a pitch. Later passes improve it every half hour, and a sales email follows in a separate message.
+
+## Standing rules for every pass
+
+1. Business must be real, independent, in St. Johnsbury or Caledonia County. No chains, no franchises, no business that already has a recent clean site.
+2. Every fact in `dossier.md` carries a URL. If it is not public, write "not public". Do not guess.
+3. Reviews are quoted word for word, with the site they came from, the name and the date.
+4. Site is plain static HTML, CSS and a little JS. No framework, no build step, no external account. No webfonts over 100 KB.
+5. Copy comes from the dossier only. Short, plain, specific. No invented praise.
+6. Banned phrases: "Welcome to", "we pride ourselves", "in today's fast-paced world", "look no further", "your one-stop shop", "nestled in", "commitment to excellence", "whether you're", em dashes, emoji in headings. Vary sentence length. No sentence that could sit on any other Vermont business's site.
+7. Real photos and logo only, downloaded into `assets/`, with alt text. No generated images of their food, staff, building or logo. If there is no real photo, use none.
+8. Flat and calm: hairline dividers, generous space, one restrained accent from the brand, 16px body text or larger on phones, no gradients, no glass blur, no stock illustration.
+9. Must be excellent at 360px with no sideways scroll. Fast: no heavy libraries.
+10. Real contact details do real work: `tel:` links, a map link that opens the address, hours in the markup, an order or booking action where one exists. No contact form that goes nowhere.
+11. Each pass must check: 360px and desktop width, no sideways scroll, all assets load, phone and map links correct, no overflow, no banned phrase (grep), page weight.
+12. The repo `README.md` says this is a speculative redesign built for a pitch, not the business's own site, and lists every source.
+
+## Current target
+
+St. Johnsbury House of Pizza, 287 Portland Street, St. Johnsbury VT 05819. Live site being replaced: https://www.houseofpizzavt.com/ (Wix, one page, menu as photographs, no `tel:` links).
+
+Pitch site: https://amos-donn.github.io/site-flipper-st-johnsbury-house-of-pizza/
+
+## Log
+
+- Run 1, 2026-12-09: Picked St. Johnsbury House of Pizza over runner-up Anthony's Diner. Wrote `dossier.md` (47 years trading, 2023 sale to the Bennetts, full menu with prices read from the four photographed menu pages, reviews from Yelp, TripAdvisor and Google). Built a one-page site: phone-first header, live open/closed state in Vermont time, full priced menu as text, hours table, about, visit details, four review quotes. Assets: their logo and their own sign photograph, both from their Wix CDN. Deployed to GitHub Pages. No sales email yet.
