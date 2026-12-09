@@ -590,6 +590,9 @@ h3:first-of-type { margin-top: 30px; }
 /* Pizza prices as one block per pizza on narrow screens */
 
 @media (max-width: 559.98px) {
+  /* The fixed bar at the bottom carries the two actions on phones */
+  .hero .actions { display: none; }
+
   .price-table { display: block; }
   .price-table thead { display: none; }
   .price-table tbody { display: block; }
