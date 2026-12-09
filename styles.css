@@ -333,7 +333,7 @@ h3:first-of-type { margin-top: 30px; }
   line-height: 1.2;
 }
 .menu-index a {
-  padding: 11px 0;
+  padding: 14px 0;
   border-top: 1px solid var(--rule);
   color: var(--ink);
   text-decoration: none;
