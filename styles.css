@@ -504,6 +504,18 @@ h3:first-of-type { margin-top: 30px; }
 }
 .prose p:last-child { margin-bottom: 0; }
 
+.shop-grid { display: block; }
+
+.emblem { margin: 26px 0 0; }
+
+.emblem img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
 /* Reviews */
 
 .quotes blockquote {
@@ -718,6 +730,14 @@ h3:first-of-type { margin-top: 30px; }
   .hero > .pull,
   .hero > .footnote { grid-column: 1 / -1; }
   .hero .photo img { max-width: 100%; }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 56px;
+    align-items: start;
+  }
+  .emblem { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
