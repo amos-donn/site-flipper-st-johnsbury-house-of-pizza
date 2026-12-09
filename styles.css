@@ -70,7 +70,11 @@ a { color: var(--accent-dark); }
 }
 
 .brand { display: block; line-height: 0; }
-.brand img { width: 132px; height: auto; }
+.brand img {
+  width: 132px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
 
 .head-contact { text-align: right; }
 
