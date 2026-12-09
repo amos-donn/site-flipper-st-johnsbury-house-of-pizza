@@ -197,7 +197,8 @@ h3 { scroll-margin-top: 14px; }
 
 .menu-index {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
   margin: 0 0 4px;
   border-bottom: 1px solid var(--rule);
   font-size: 13px;
@@ -508,6 +509,7 @@ h3 { scroll-margin-top: 14px; }
 @media (min-width: 560px) {
   .menu-index {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
     border-top: 1px solid var(--rule);
   }
   .menu-index a {
