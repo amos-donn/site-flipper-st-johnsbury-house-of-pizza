@@ -911,8 +911,8 @@ h3:first-of-type { margin-top: 30px; }
 @media (min-width: 560px) {
   .menu-index { margin-top: 0; }
   .menu-index a { min-height: 44px; }
-  #menu .price-table { margin-bottom: 7px; }
-  .list-text { margin-top: 10px; }
+  #menu .price-table { margin-bottom: 12px; }
+  .list-text { margin-top: 11px; }
 }
 
 @media (min-width: 720px) {
