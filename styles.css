@@ -407,7 +407,7 @@ h3:first-of-type { margin-top: 30px; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 24px;
-  margin: 34px 0 4px;
+  margin: 18px 0 4px;
   border-bottom: 1px solid var(--rule);
   font-size: 13px;
   line-height: 1.2;
@@ -423,6 +423,12 @@ h3:first-of-type { margin-top: 30px; }
 .menu-index a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
+}
+
+/* Three rows on a phone, so the parts are one glance after the prices */
+@media (max-width: 559.98px) {
+  .menu-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu-index a:last-child { grid-column: auto; }
 }
 
 /* Back to the section list at the end of the menu */
