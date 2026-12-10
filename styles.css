@@ -354,10 +354,14 @@ h2 {
 }
 
 #menu > h2 {
+  margin-bottom: 4px;
   font-size: 30px;
   line-height: 1.08;
   letter-spacing: -0.015em;
 }
+
+/* One note for the whole menu, true in every part of it */
+.menu-note { margin: 0; }
 
 h3 {
   margin: 38px 0 12px;
@@ -380,7 +384,7 @@ h3:first-of-type { margin-top: 30px; }
   letter-spacing: 0.06em;
 }
 
-#menu > h3:first-of-type { margin-top: 34px; }
+#menu > h3:first-of-type { margin-top: 9px; }
 
 .kicker {
   margin: 0 0 8px;
@@ -821,9 +825,9 @@ h3:first-of-type { margin-top: 30px; }
 
   .section { padding-top: 87px; padding-bottom: 68px; }
   h2 { font-size: 26px; }
-  #menu > h2 { font-size: 46px; }
+  #menu > h2 { margin-bottom: 6px; font-size: 46px; }
   #menu > h3 { margin: 54px 0 16px; padding-top: 18px; font-size: 19px; }
-  #menu > h3:first-of-type { margin-top: 38px; }
+  #menu > h3:first-of-type { margin-top: 11px; }
 
   .visit-grid {
     display: grid;
