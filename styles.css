@@ -906,3 +906,15 @@ h3:first-of-type { margin-top: 30px; }
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }
+
+/* Menu part links carry a thumb-sized tap from 560px up as well */
+@media (min-width: 560px) {
+  .menu-index { margin-top: 9px; }
+  .menu-index a { min-height: 44px; }
+  .list-text { margin-top: 10px; }
+}
+
+@media (min-width: 720px) {
+  .menu-index { margin-top: 14px; }
+  .list-text { margin-top: 16px; }
+}
